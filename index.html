@@ -327,9 +327,8 @@
       }
 
       .note-text {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        white-space: normal;
+        word-break: break-word;
       }
 
       /* Signatures */
@@ -457,6 +456,104 @@
         font-size: 13px;
       }
 
+      .view-toggle-group {
+        display: inline-flex;
+        background: #f3f4f6;
+        padding: 3px;
+        border-radius: 6px;
+        border: 1px solid #d1d5db;
+        gap: 4px;
+      }
+
+      .view-toggle-btn {
+        border: none;
+        background: transparent;
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 13px;
+        font-weight: bold;
+        color: #4b5563;
+        cursor: pointer;
+      }
+
+      .view-toggle-btn.active {
+        background: #2563eb;
+        color: white;
+      }
+
+      .spk-history-list {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .spk-history-card {
+        max-width: 1100px;
+        width: 100%;
+        margin: 0 auto;
+        background: white;
+        padding: 20px 24px;
+        border: 2px solid #111827;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+      }
+
+      .spk-card-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px dashed #d1d5db;
+        font-size: 12px;
+        color: #4b5563;
+      }
+
+      .spk-card-pemesan {
+        font-weight: 900;
+        text-transform: uppercase;
+        font-size: 22px;
+        color: #000;
+        text-align: center;
+        padding: 10px 8px;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        word-break: break-word;
+      }
+
+      .spk-card-table {
+        margin-top: 10px;
+        margin-bottom: 12px;
+      }
+
+      .spk-card-table td {
+        height: 38px;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 6px 8px;
+        word-break: break-word;
+      }
+
+      .spk-card-sig .sig-space {
+        height: 36px;
+      }
+
+      .load-spk-btn {
+        background-color: #2563eb;
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      .spk-empty-state {
+        text-align: center;
+        padding: 32px;
+        color: #6b7280;
+        font-weight: bold;
+        border: 1px dashed #d1d5db;
+        border-radius: 6px;
+      }
+
       /* Toast Notification */
       .toast-container {
         position: fixed;
@@ -505,6 +602,7 @@
       /* Filter Styles */
       .filter-container {
         display: flex;
+        flex-wrap: wrap;
         gap: 15px;
         margin-bottom: 15px;
         padding: 10px;
@@ -572,15 +670,31 @@
           display: none !important; 
         }
         
+        .main-layout {
+          display: flex !important;
+          gap: 15px !important;
+          align-items: stretch !important;
+        }
+        .left-content {
+          flex: 1 !important;
+          min-width: 0 !important;
+        }
+        .right-sidebar {
+          width: 200px !important;
+          flex-shrink: 0 !important;
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 10px !important;
+        }
         body.hide-images-print .right-sidebar {
           display: none !important;
         }
-
-        .main-layout {
-          display: block !important;
-        }
-        .left-content {
+        #nama-pemesan {
           width: 100% !important;
+        }
+        .badge-num, th {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
         }
         input, textarea {
           border: none !important;
@@ -630,7 +744,6 @@
           <input type="radio" name="order-type" id="check-merchandise" onchange="refreshAllFnsLs()"> Merchandise
         </label>
       </div>
-    </div>
 
     <div class="container">
       <div class="main-layout">
@@ -739,19 +852,22 @@
     <!-- Halaman Tabel Cetakan -->
     <div id="table-page" class="page">
       <div class="data-table-container">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
           <h2 style="font-family: 'Georgia', serif; font-style: italic;">Data Cetakan Terakhir</h2>
-          <button class="btn refresh-btn" onclick="fetchDataFromSpreadsheet()">Refresh Data</button>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="view-toggle-group">
+              <button type="button" id="btn-view-spk" class="view-toggle-btn active" onclick="setTableViewMode('spk')">Tampilan SPK</button>
+              <button type="button" id="btn-view-table" class="view-toggle-btn" onclick="setTableViewMode('table')">Tampilan Tabel</button>
+            </div>
+            <button class="btn refresh-btn" style="margin-bottom: 0;" onclick="fetchDataFromSpreadsheet()">Refresh Data</button>
+          </div>
         </div>
 
         <!-- Filter Radio Buttons -->
         <div class="filter-container">
           <span style="font-size: 14px; font-weight: bold; color: #374151;">Filter Waktu:</span>
           <label class="filter-item">
-            <input type="radio" name="time-filter" value="semua" checked onchange="renderFilteredData()"> Semua
-          </label>
-          <label class="filter-item">
-            <input type="radio" name="time-filter" value="hari-ini" onchange="renderFilteredData()"> Hari Ini
+            <input type="radio" name="time-filter" value="hari-ini" checked onchange="renderFilteredData()"> Hari Ini
           </label>
           <label class="filter-item">
             <input type="radio" name="time-filter" value="kemarin" onchange="renderFilteredData()"> Kemarin
@@ -759,6 +875,7 @@
           <label class="filter-item">
             <input type="radio" name="time-filter" value="bulan-ini" onchange="renderFilteredData()"> Bulan Ini
           </label>
+          <span id="recent-months-filters" style="display: flex; gap: 15px; flex-wrap: wrap; align-items: center;"></span>
 
           <!-- Search Nama Pemesan -->
           <div class="search-container">
@@ -767,7 +884,11 @@
           </div>
         </div>
 
-        <table id="data-display-table">
+        <div id="spk-cards-container" class="spk-history-list">
+          <div class="spk-empty-state">Klik Refresh untuk memuat data...</div>
+        </div>
+
+        <table id="data-display-table" style="display: none;">
           <thead>
             <tr>
               <th>Waktu</th>
@@ -794,6 +915,8 @@
       const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzTM4HXdoPmiKjw7mk9pJazqLxTlsn9R0wF5s5lEy0KphX9wVLwqsk2r1qdEIso-m9xdQ/exec';
       let rowCount = 0;
       let allSpreadsheetData = []; // Global storage for filtering
+      let groupedSpkData = []; // Grouped SPK data for table-page SPK view
+      let tableViewMode = 'spk'; // 'spk' or 'table'
       let bahanData = []; // Data mapping bahan dari sheet
       let ketData = [];   // Data mapping keterangan dari sheet
       let noteFontSize = 14; 
@@ -909,16 +1032,23 @@
           }
         }
 
+        if (!result.item) {
+          result.item = filename;
+        }
+
         // 4. Logic for Long Text Truncation and Notes
         const MAX_LEN = 20;
         let truncatedItem = result.item;
         let truncatedKet = result.keterangan;
         
-        if (!longNotes[rowId]) longNotes[rowId] = {};
+        longNotes[rowId] = { fromDrag: true };
+
+        if (result.item) {
+          longNotes[rowId].item = result.item;
+        }
 
         if (result.item.length > MAX_LEN) {
           truncatedItem = result.item.substring(0, MAX_LEN) + '...';
-          longNotes[rowId].item = result.item;
         }
 
         if (result.keterangan.length > MAX_LEN) {
@@ -926,9 +1056,7 @@
           longNotes[rowId].ket = result.keterangan;
         }
 
-        if (longNotes[rowId].item || longNotes[rowId].ket) {
-          renderNotes();
-        }
+        renderNotes();
 
         // Update UI
         document.getElementById(`input-item-${rowId}`).value = truncatedItem;
@@ -950,7 +1078,7 @@
         const ketNotes = [];
         const itemNotes = [];
         
-        Object.keys(longNotes).sort((a, b) => a - b).forEach(id => {
+        Object.keys(longNotes).sort((a, b) => Number(a) - Number(b)).forEach(id => {
           const data = longNotes[id];
           if (data.ket) ketNotes.push({ id, text: data.ket });
           if (data.item) itemNotes.push({ id, text: data.item });
@@ -970,7 +1098,7 @@
             div.style.fontSize = noteFontSize + 'px';
             div.style.lineHeight = '1.2';
             div.style.fontWeight = 'bold';
-            div.innerHTML = `Ket No ${note.id}: ${note.text}`;
+            div.textContent = `Ket No ${note.id}: ${note.text}`;
             ketContainer.appendChild(div);
           });
           container.appendChild(ketContainer);
@@ -995,10 +1123,18 @@
           itemNotes.forEach(note => {
             const div = document.createElement('div');
             div.className = 'note-badge-item';
-            div.innerHTML = `
-              <div class="badge-num">${note.id}</div>
-              <div class="note-text">${note.text}</div>
-            `;
+            div.style.fontSize = noteFontSize + 'px';
+
+            const badgeNum = document.createElement('div');
+            badgeNum.className = 'badge-num';
+            badgeNum.textContent = note.id;
+
+            const noteText = document.createElement('div');
+            noteText.className = 'note-text';
+            noteText.textContent = note.text;
+
+            div.appendChild(badgeNum);
+            div.appendChild(noteText);
             itemContainer.appendChild(div);
           });
           container.appendChild(itemContainer);
@@ -1014,15 +1150,24 @@
         const input = document.getElementById(`input-${type}-${rowId}`);
         const value = input.value;
         const MAX_LEN = 20;
+        const key = type === 'keterangan' ? 'ket' : type;
         
         if (!longNotes[rowId]) longNotes[rowId] = {};
 
         // Update the "source of truth" in longNotes
-        if (value.length > MAX_LEN && !value.endsWith('...')) {
-          longNotes[rowId][type === 'keterangan' ? 'ket' : type] = value;
+        if (type === 'item' && longNotes[rowId].fromDrag) {
+          if (value.trim() !== '' && !value.endsWith('...')) {
+            longNotes[rowId].item = value;
+          } else if (value.trim() === '') {
+            delete longNotes[rowId].item;
+            longNotes[rowId].fromDrag = false;
+          }
+          renderNotes();
+        } else if (value.length > MAX_LEN && !value.endsWith('...')) {
+          longNotes[rowId][key] = value;
           renderNotes();
         } else if (value.length <= MAX_LEN) {
-          delete longNotes[rowId][type === 'keterangan' ? 'ket' : type];
+          delete longNotes[rowId][key];
           renderNotes();
         }
 
@@ -1092,6 +1237,20 @@
         const value = input.value;
         const MAX_LEN = 20;
         const key = type === 'keterangan' ? 'ket' : type;
+
+        if (type === 'item' && longNotes[rowId] && longNotes[rowId].fromDrag) {
+          if (value.trim() === '') {
+            delete longNotes[rowId].item;
+            longNotes[rowId].fromDrag = false;
+          } else if (value.length > MAX_LEN) {
+            longNotes[rowId].item = value;
+            input.value = value.substring(0, MAX_LEN) + '...';
+          } else {
+            longNotes[rowId].item = value;
+          }
+          renderNotes();
+          return;
+        }
 
         if (value.length > MAX_LEN) {
           if (!longNotes[rowId]) longNotes[rowId] = {};
@@ -1188,8 +1347,14 @@
                 box.innerHTML = `<img src="${event.target.result}" alt="${file.name}" style="max-width:100%; max-height:100%; object-fit:contain;" referrerPolicy="no-referrer">`;
                 box.style.backgroundColor = 'white';
                 box.style.borderColor = '#10b981';
+                box.style.color = '';
               };
               reader.readAsDataURL(file);
+            } else {
+              box.style.backgroundColor = '#ecfdf5';
+              box.style.borderColor = '#10b981';
+              box.style.color = '#065f46';
+              box.textContent = `File Terpasang: ${file.name}`;
             }
           }
         });
@@ -1236,10 +1401,44 @@
         }
       });
 
+      function initRecentMonthFilters() {
+        const container = document.getElementById('recent-months-filters');
+        if (!container) return;
+
+        const now = new Date();
+        const currentYear = now.getFullYear();
+        const selectedVal = document.querySelector('input[name="time-filter"]:checked')?.value;
+
+        container.innerHTML = '';
+        for (let i = 1; i <= 3; i++) {
+          const d = new Date(currentYear, now.getMonth() - i, 1);
+          const y = d.getFullYear();
+          const m = d.getMonth();
+          const monthName = d.toLocaleDateString('id-ID', { month: 'long' });
+          const labelText = y !== currentYear ? `${monthName} ${y}` : monthName;
+          const val = `month-${y}-${m}`;
+
+          const label = document.createElement('label');
+          label.className = 'filter-item';
+
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = 'time-filter';
+          input.value = val;
+          if (selectedVal === val) input.checked = true;
+          input.onchange = renderFilteredData;
+
+          label.appendChild(input);
+          label.appendChild(document.createTextNode(' ' + labelText));
+          container.appendChild(label);
+        }
+      }
+
       // Inisialisasi Aplikasi
       async function initApp() {
         for(let i=0; i<4; i++) addRow();
         togglePrintImages(); // Set initial print class state
+        initRecentMonthFilters();
         await Promise.all([
           fetchMappingData('getBahan', (data) => bahanData = data),
           fetchMappingData('getKeterangan', (data) => ketData = data)
@@ -1340,17 +1539,21 @@
         const now = new Date().toLocaleString('id-ID');
 
         for (let i = 1; i <= rowCount; i++) {
-          const item = document.getElementById(`input-item-${i}`).value.trim();
-          if (item) {
+          const itemInputVal = document.getElementById(`input-item-${i}`).value.trim();
+          const fullItem = (longNotes[i] && longNotes[i].item) ? longNotes[i].item.trim() : itemInputVal;
+          const ketInputVal = document.getElementById(`input-keterangan-${i}`).value;
+          const fullKet = (longNotes[i] && longNotes[i].ket) ? longNotes[i].ket : ketInputVal;
+
+          if (fullItem) {
             const rowData = {
               nama_pemesan: namaPemesan,
-              nama_barang: item,
+              nama_barang: fullItem,
               ukuran: document.getElementById(`input-ukuran-${i}`).value,
               bahan: document.getElementById(`input-bahan-${i}`).value,
               qty: document.getElementById(`input-qty-${i}`).value,
               fns: document.querySelectorAll(`#row-${i} .check-box-input`)[0].checked,
               ls: document.querySelectorAll(`#row-${i} .check-box-input`)[1].checked,
-              keterangan: document.getElementById(`input-keterangan-${i}`).value,
+              keterangan: fullKet,
               waktu: now
             };
             rows.push(rowData);
@@ -1389,9 +1592,121 @@
         }
       }
 
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function setTableViewMode(mode) {
+        tableViewMode = mode;
+        const btnSpk = document.getElementById('btn-view-spk');
+        const btnTable = document.getElementById('btn-view-table');
+        const cardsContainer = document.getElementById('spk-cards-container');
+        const flatTable = document.getElementById('data-display-table');
+
+        if (btnSpk) btnSpk.classList.toggle('active', mode === 'spk');
+        if (btnTable) btnTable.classList.toggle('active', mode === 'table');
+        if (cardsContainer) cardsContainer.style.display = mode === 'spk' ? 'flex' : 'none';
+        if (flatTable) flatTable.style.display = mode === 'table' ? 'table' : 'none';
+
+        renderFilteredData();
+      }
+
+      function formatDisplayDateTime(dateStr) {
+        if (!dateStr) return { dateText: '-', timeText: 'Pukul : --:--' };
+        const str = String(dateStr).trim();
+        const parts = str.split(',');
+        const datePart = parts[0] ? parts[0].trim().split('/') : [];
+        if (datePart.length === 3) {
+          const d = new Date(Number(datePart[2]), Number(datePart[1]) - 1, Number(datePart[0]));
+          if (!isNaN(d.getTime())) {
+            const options = { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' };
+            const formattedDate = d.toLocaleDateString('id-ID', options);
+            let timeText = 'Pukul : --:--';
+            if (parts[1]) {
+              const cleanTime = parts[1].trim().replace(/\./g, ':').split(':').slice(0, 2).join(':');
+              if (cleanTime) timeText = 'Pukul : ' + cleanTime;
+            }
+            return { dateText: formattedDate, timeText };
+          }
+        }
+        const parsed = new Date(str);
+        if (!isNaN(parsed.getTime())) {
+          const options = { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' };
+          const formattedDate = parsed.toLocaleDateString('id-ID', options);
+          const formattedTime = parsed.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace('.', ':');
+          return { dateText: formattedDate, timeText: 'Pukul : ' + formattedTime };
+        }
+        return { dateText: str, timeText: '' };
+      }
+
+      function loadSpkGroupToForm(groupIndex) {
+        const group = groupedSpkData[groupIndex];
+        if (!group) return;
+
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        document.getElementById('spk-page').classList.add('active');
+        document.getElementById('nav-spk').classList.add('active');
+
+        clearPemesan();
+        clearAllInputs();
+
+        document.getElementById('nama-pemesan').value = group.nama_pemesan || '';
+
+        while (rowCount < group.items.length) {
+          addRow();
+        }
+
+        const MAX_LEN = 20;
+        group.items.forEach((item, idx) => {
+          const rId = idx + 1;
+          const itemText = String(item.nama_barang || '');
+          const ketText = String(item.keterangan || '');
+
+          if (!longNotes[rId]) longNotes[rId] = {};
+          if (itemText) {
+            longNotes[rId].item = itemText;
+            longNotes[rId].fromDrag = true;
+          }
+          if (itemText.length > MAX_LEN) {
+            document.getElementById(`input-item-${rId}`).value = itemText.substring(0, MAX_LEN) + '...';
+          } else {
+            document.getElementById(`input-item-${rId}`).value = itemText;
+          }
+
+          document.getElementById(`input-ukuran-${rId}`).value = item.ukuran || '';
+          document.getElementById(`input-bahan-${rId}`).value = item.bahan || '';
+          document.getElementById(`input-qty-${rId}`).value = item.qty || '';
+
+          const fnsBox = document.getElementById(`input-fns-${rId}`);
+          const lsBox = document.getElementById(`input-ls-${rId}`);
+          if (fnsBox) fnsBox.checked = Boolean(item.fns);
+          if (lsBox) lsBox.checked = Boolean(item.ls);
+
+          if (ketText.length > MAX_LEN) {
+            longNotes[rId].ket = ketText;
+            document.getElementById(`input-keterangan-${rId}`).value = ketText.substring(0, MAX_LEN) + '...';
+          } else {
+            document.getElementById(`input-keterangan-${rId}`).value = ketText;
+          }
+        });
+
+        renderNotes();
+        showToast('Data SPK dimuat ke form SPK Baru!', 'success');
+      }
+
       async function fetchDataFromSpreadsheet() {
         const tbody = document.getElementById('data-table-body');
+        const cardsContainer = document.getElementById('spk-cards-container');
         tbody.innerHTML = '<tr><td colspan="9" class="center">Memuat data...</td></tr>';
+        if (cardsContainer) {
+          cardsContainer.innerHTML = '<div class="spk-empty-state">Memuat data...</div>';
+        }
 
         try {
           const response = await fetch(SCRIPT_URL);
@@ -1402,16 +1717,22 @@
         } catch (error) {
           console.error('Error fetching:', error);
           tbody.innerHTML = '<tr><td colspan="9" class="center" style="color:red;">Gagal memuat data. Pastikan Apps Script mendukung GET request (doGet).</td></tr>';
+          if (cardsContainer) {
+            cardsContainer.innerHTML = '<div class="spk-empty-state" style="color:red;">Gagal memuat data. Pastikan Apps Script mendukung GET request (doGet).</div>';
+          }
         }
       }
 
       function renderFilteredData() {
         const tbody = document.getElementById('data-table-body');
-        const filterValue = document.querySelector('input[name="time-filter"]:checked').value;
+        const cardsContainer = document.getElementById('spk-cards-container');
+        const checkedFilter = document.querySelector('input[name="time-filter"]:checked');
+        const filterValue = checkedFilter ? checkedFilter.value : 'hari-ini';
         const searchQuery = document.getElementById('search-pemesan').value.toLowerCase().trim();
         
         if (!allSpreadsheetData || allSpreadsheetData.length === 0) {
           tbody.innerHTML = '<tr><td colspan="9" class="center">Data kosong.</td></tr>';
+          if (cardsContainer) cardsContainer.innerHTML = '<div class="spk-empty-state">Data kosong.</div>';
           return;
         }
 
@@ -1429,11 +1750,12 @@
         const parseIndoDate = (dateStr) => {
           if (!dateStr) return null;
           // Format toLocaleString('id-ID') biasanya: "15/3/2026, 20.56.57"
-          const parts = dateStr.split(',')[0].split('/');
+          const parts = String(dateStr).split(',')[0].trim().split('/');
           if (parts.length === 3) {
-            return new Date(parts[2], parts[1] - 1, parts[0]);
+            return new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));
           }
-          return null;
+          const parsed = new Date(dateStr);
+          return isNaN(parsed.getTime()) ? null : parsed;
         };
 
         const filtered = allSpreadsheetData.filter(row => {
@@ -1447,8 +1769,6 @@
           }
 
           // 2. Filter Waktu
-          if (filterValue === 'semua') return true;
-          
           const rowDate = parseIndoDate(row.waktu);
           if (!rowDate) return false;
 
@@ -1463,9 +1783,182 @@
           if (filterValue === 'bulan-ini') {
             return rowDate.getMonth() === currentMonth && rowDate.getFullYear() === currentYear;
           }
+          if (filterValue.startsWith('month-')) {
+            const [, y, m] = filterValue.split('-').map(Number);
+            return rowDate.getFullYear() === y && rowDate.getMonth() === m;
+          }
           return true;
         });
 
+        // Kelompokkan berdasarkan waktu yang sama (+ nama pemesan)
+        const groupMap = new Map();
+        filtered.forEach(row => {
+          const waktuKey = String(row.waktu || '').trim();
+          const pemesanKey = String(row.nama_pemesan || '').trim();
+          const key = `${waktuKey}||${pemesanKey}`;
+          if (!groupMap.has(key)) {
+            groupMap.set(key, {
+              waktu: row.waktu || '-',
+              nama_pemesan: row.nama_pemesan || '-',
+              items: []
+            });
+          }
+          groupMap.get(key).items.push(row);
+        });
+
+        // Urutkan kelompok SPK dari yang terbaru ke terlama
+        groupedSpkData = Array.from(groupMap.values()).reverse();
+
+        // Render Tampilan SPK
+        if (cardsContainer) {
+          cardsContainer.innerHTML = '';
+          if (groupedSpkData.length === 0) {
+            cardsContainer.innerHTML = '<div class="spk-empty-state">Tidak ada data untuk filter ini.</div>';
+          } else {
+            groupedSpkData.forEach((group, groupIndex) => {
+              const { dateText, timeText } = formatDisplayDateTime(group.waktu);
+              const card = document.createElement('div');
+              card.className = 'spk-history-card';
+
+              const MAX_LEN = 20;
+              const ketNotesHtml = [];
+              const itemNotesHtml = [];
+
+              const rowsHtml = group.items.map((item, idx) => {
+                const rowNo = idx + 1;
+                const fullItem = String(item.nama_barang || '-');
+                const fullKet = String(item.keterangan || '');
+
+                const displayItem = fullItem.length > MAX_LEN ? fullItem.substring(0, MAX_LEN) + '...' : fullItem;
+                const displayKet = fullKet.length > MAX_LEN ? fullKet.substring(0, MAX_LEN) + '...' : fullKet;
+
+                if (fullItem && fullItem !== '-') {
+                  itemNotesHtml.push(`
+                    <div class="note-badge-item" style="font-size: ${noteFontSize}px;">
+                      <div class="badge-num">${rowNo}</div>
+                      <div class="note-text">${escapeHtml(fullItem)}</div>
+                    </div>
+                  `);
+                }
+
+                if (fullKet.length > MAX_LEN) {
+                  ketNotesHtml.push(`
+                    <div style="font-size: ${noteFontSize}px; line-height: 1.2; font-weight: bold;">
+                      Ket No ${rowNo}: ${escapeHtml(fullKet)}
+                    </div>
+                  `);
+                }
+
+                return `
+                  <tr>
+                    <td class="center bold">${rowNo}</td>
+                    <td>${escapeHtml(displayItem)}</td>
+                    <td class="center">${escapeHtml(item.ukuran || '')}</td>
+                    <td class="center">${escapeHtml(item.bahan || '')}</td>
+                    <td class="center">${escapeHtml(item.qty || '')}</td>
+                    <td class="check-cell"><input type="checkbox" class="check-box-input" disabled ${item.fns ? 'checked' : ''}></td>
+                    <td class="check-cell"><input type="checkbox" class="check-box-input" disabled ${item.ls ? 'checked' : ''}></td>
+                    <td>${escapeHtml(displayKet)}</td>
+                  </tr>
+                `;
+              }).join('');
+
+              const ketSectionHtml = ketNotesHtml.length > 0
+                ? `<div style="display:flex; flex-direction:column; gap:4px; width:100%; margin-bottom:5px;">${ketNotesHtml.join('')}</div>`
+                : '';
+              const separatorHtml = (ketNotesHtml.length > 0 && itemNotesHtml.length > 0)
+                ? `<div style="width:100%; border-top:1px dashed #ccc; margin:10px 0;"></div>`
+                : '';
+              const itemSectionHtml = itemNotesHtml.length > 0
+                ? `<div style="display:flex; flex-wrap:wrap; gap:10px; width:100%;">${itemNotesHtml.join('')}</div>`
+                : '';
+
+              card.innerHTML = `
+                <div class="spk-card-toolbar no-print">
+                  <span><strong>SPK #${groupedSpkData.length - groupIndex}</strong> • ${group.items.length} item</span>
+                  <button type="button" class="btn load-spk-btn" onclick="loadSpkGroupToForm(${groupIndex})">Muat ke Form SPK</button>
+                </div>
+                <div class="header-grid">
+                  <div class="box">
+                    <div class="box-title">Nama Pemesan</div>
+                    <div class="box-content spk-card-pemesan">${escapeHtml(group.nama_pemesan)}</div>
+                    <div class="box-footer">
+                      <span>Kontak :</span>
+                      <span style="flex:1"></span>
+                    </div>
+                  </div>
+                  <div class="box">
+                    <div class="box-title">Tanggal Masuk</div>
+                    <div class="box-content" style="height: calc(100% - 24px);">
+                      <div class="date-display">
+                        <div class="date-text">${escapeHtml(dateText)}</div>
+                        <div class="time-text">${escapeHtml(timeText)}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="box">
+                    <div class="box-title">No. Nota</div>
+                    <div class="box-content" style="display:flex; align-items:center; justify-content:center; height: calc(100% - 24px);">
+                      <span class="center bold" style="font-size: 20px; color: #9ca3af;">-</span>
+                    </div>
+                  </div>
+                </div>
+                <table class="spk-card-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 40px;">No</th>
+                      <th>NAMA BARANG</th>
+                      <th style="width: 100px;">UKURAN</th>
+                      <th style="width: 120px;">BAHAN</th>
+                      <th style="width: 50px;">qty</th>
+                      <th style="width: 40px;">FNS</th>
+                      <th style="width: 40px;">LS</th>
+                      <th>KETERANGAN</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${rowsHtml}
+                  </tbody>
+                </table>
+                <div class="catatan-box">
+                  <div class="catatan-label">Catatan Tambahan</div>
+                  <div class="catatan-content" style="min-height: 56px;">
+                    ${ketSectionHtml}${separatorHtml}${itemSectionHtml}
+                  </div>
+                </div>
+                <div class="signature-grid spk-card-sig">
+                  <div class="sig-col">
+                    <div class="sig-header">Desain</div>
+                    <div class="sig-space"></div>
+                  </div>
+                  <div class="sig-col">
+                    <div class="sig-header">Designer</div>
+                    <div class="sig-space"><span class="designer-name">Shuny</span></div>
+                  </div>
+                  <div class="sig-col">
+                    <div class="sig-header">Admin</div>
+                    <div class="sig-space"></div>
+                  </div>
+                  <div class="sig-col">
+                    <div class="sig-header">Operator</div>
+                    <div class="sig-space"></div>
+                  </div>
+                  <div class="sig-col">
+                    <div class="sig-header">Finishing</div>
+                    <div class="sig-space"></div>
+                  </div>
+                  <div class="sig-col">
+                    <div class="sig-header">Kostumer</div>
+                    <div class="sig-space"></div>
+                  </div>
+                </div>
+              `;
+              cardsContainer.appendChild(card);
+            });
+          }
+        }
+
+        // Render Tampilan Tabel Datar
         tbody.innerHTML = '';
         if (filtered.length === 0) {
           tbody.innerHTML = '<tr><td colspan="9" class="center">Tidak ada data untuk filter ini.</td></tr>';
@@ -1477,15 +1970,15 @@
         [...filtered].reverse().forEach(row => {
           const tr = document.createElement('tr');
           tr.innerHTML = `
-            <td>${row.waktu || '-'}</td>
-            <td class="bold">${row.nama_pemesan || '-'}</td>
-            <td>${row.nama_barang || '-'}</td>
-            <td>${row.ukuran || '-'}</td>
-            <td>${row.bahan || '-'}</td>
-            <td class="center">${row.qty || '-'}</td>
+            <td>${escapeHtml(row.waktu || '-')}</td>
+            <td class="bold">${escapeHtml(row.nama_pemesan || '-')}</td>
+            <td>${escapeHtml(row.nama_barang || '-')}</td>
+            <td>${escapeHtml(row.ukuran || '-')}</td>
+            <td>${escapeHtml(row.bahan || '-')}</td>
+            <td class="center">${escapeHtml(row.qty || '-')}</td>
             <td class="center">${row.fns ? '✓' : '-'}</td>
             <td class="center">${row.ls ? '✓' : '-'}</td>
-            <td>${row.keterangan || '-'}</td>
+            <td>${escapeHtml(row.keterangan || '-')}</td>
           `;
           tbody.appendChild(tr);
         });
