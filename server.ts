@@ -76,8 +76,20 @@ async function startServer() {
         return res.status(502).json({ error: message });
       }
 
+      const rawUploadedUrl = imgbbData.data.display_url || imgbbData.data.url;
+      let normalizedUrl = rawUploadedUrl;
+      try {
+        const parsed = new URL(rawUploadedUrl);
+        if (parsed.hostname.toLowerCase() === 'i.ibb.co') {
+          parsed.hostname = 'i.ibb.co.com';
+        }
+        normalizedUrl = parsed.href;
+      } catch {
+        // Keep raw URL if parsing fails
+      }
+
       return res.json({
-        url: imgbbData.data.display_url || imgbbData.data.url,
+        url: normalizedUrl,
         deleteUrl: imgbbData.data.delete_url || '',
       });
     } catch (error) {
