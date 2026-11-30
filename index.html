@@ -2003,6 +2003,9 @@
         try {
           const parsed = new URL(String(rawUrl).trim());
           if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            if (parsed.hostname.toLowerCase() === 'i.ibb.co') {
+              parsed.hostname = 'i.ibb.co.com';
+            }
             return parsed.href;
           }
         } catch (_e) {
