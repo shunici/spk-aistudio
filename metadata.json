@@ -1,0 +1,5 @@
+{
+  "name": "SPK Cetak Generator",
+  "description": "A digital Work Order (SPK) form for printing services, featuring dynamic date/time and a layout matching traditional paper forms.",
+  "requestFramePermissions": []
+}
