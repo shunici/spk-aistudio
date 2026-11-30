@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SPK Cetak - HTML/CSS/JS</title>
     <style>
+      :root {
+        --spk-border-color: #000000;
+        --spk-font-color: #000000;
+      }
+
       /* Reset & Base Styles */
       * {
         box-sizing: border-box;
@@ -104,6 +109,64 @@
         height: auto;
       }
 
+      .color-controls {
+        background: white;
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: bold;
+        color: #374151;
+      }
+
+      .color-controls-title {
+        text-align: center;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 4px;
+      }
+
+      .color-picker-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .color-picker-row label {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+        font-size: 11px;
+      }
+
+      .color-picker-row input[type="color"] {
+        width: 24px;
+        height: 20px;
+        padding: 0;
+        border: 1px solid #d1d5db;
+        border-radius: 3px;
+        cursor: pointer;
+        background: white;
+      }
+
+      .color-presets {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .color-preset-btn {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 1px solid #9ca3af;
+        cursor: pointer;
+        padding: 0;
+      }
+
       /* Layout Grid */
       .main-layout {
         display: flex;
@@ -123,16 +186,19 @@
 
       .sidebar-box {
         flex: 1;
-        border: 2px solid black;
-        min-height: 80px;
+        border: 2px solid var(--spk-border-color);
+        min-height: 200px;
         transition: background-color 0.2s;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 10px;
+        font-size: 11px;
         color: #999;
         text-align: center;
         padding: 5px;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
       }
 
       .sidebar-box.drag-over {
@@ -140,24 +206,49 @@
         border-color: #2563eb;
       }
 
+      .sidebar-box img {
+        position: absolute;
+        inset: 4px;
+        width: calc(100% - 8px);
+        height: calc(100% - 8px);
+        object-fit: contain;
+      }
+
+      .ket-drop-cell {
+        transition: background-color 0.2s;
+      }
+
+      .ket-drop-cell.drag-over {
+        background-color: #dbeafe !important;
+      }
+
+      .ket-drop-cell input::placeholder {
+        font-size: 10px;
+        font-weight: normal;
+        color: #9ca3af;
+      }
+
       /* Header Boxes */
       .header-grid {
         display: grid;
-        grid-template-columns: 1.5fr 1.2fr 1fr;
+        grid-template-columns: 2.2fr 0.95fr 0.8fr;
         gap: 15px;
         margin-bottom: 15px;
       }
 
       .box {
-        border: 2px solid black;
+        border: 2px solid var(--spk-border-color);
+        color: var(--spk-font-color);
+        min-width: 0;
       }
 
       .box-title {
-        border-bottom: 2px solid black;
+        border-bottom: 2px solid var(--spk-border-color);
         text-align: center;
         font-weight: bold;
-        padding: 1px;
-        font-size: 16px;
+        padding: 2px 4px;
+        font-size: 14px;
+        color: var(--spk-font-color);
       }
 
       .box-content {
@@ -170,12 +261,13 @@
       }
 
       .box-footer {
-        border-top: 2px solid black;
+        border-top: 2px solid var(--spk-border-color);
         padding: 5px;
         display: flex;
         align-items: center;
         gap: 5px;
         font-weight: bold;
+        color: var(--spk-font-color);
       }
 
       /* Date Section */
@@ -186,41 +278,47 @@
         justify-content: center;
         height: 100%;
         text-align: center;
+        padding: 2px;
+        color: var(--spk-font-color);
       }
 
       .date-text {
-        font-size: 20px;
-        font-weight: 900;
+        font-size: 12px;
+        font-weight: 800;
         font-style: italic;
-        letter-spacing: -1px;
+        letter-spacing: 0;
+        line-height: 1.2;
       }
 
       .time-text {
-        font-size: 15px;
+        font-size: 11px;
         font-weight: bold;
-        margin-top: 5px;
+        margin-top: 3px;
       }
 
       /* Table */
       table {
         width: 100%;
         border-collapse: collapse;
-        border: 2px solid black;
+        border: 2px solid var(--spk-border-color);
         margin-bottom: 15px;
         margin-top: 15px;
+        color: var(--spk-font-color);
       }
 
       th {
         background-color: #a1a1aa;
-        border: 2px solid black;
+        border: 2px solid var(--spk-border-color);
         padding: 8px;
         font-size: 12px;
+        color: var(--spk-font-color);
       }
 
       td {
-        border: 2px solid black;
+        border: 2px solid var(--spk-border-color);
         height: 45px;
         padding: 5px;
+        color: var(--spk-font-color);
       }
 
       input, textarea {
@@ -233,6 +331,7 @@
         resize: none;
         background: transparent;
         text-align : center;
+        color: var(--spk-font-color);
       }
 
       .center { text-align: center; }
@@ -276,28 +375,79 @@
         height: 20px;
         cursor: pointer;
         margin: 0 auto;
+        accent-color: var(--spk-border-color);
       }
 
       /* Catatan */
       .catatan-box {
-        border: 2px solid black;
+        border: 2px solid var(--spk-border-color);
         margin-bottom: 15px;
+        color: var(--spk-font-color);
       }
 
       .catatan-label {
         font-size: 10px;
         font-weight: bold;
         padding: 2px 5px;
-        border-bottom: 1px solid #eee;
+        border-bottom: 1px solid var(--spk-border-color);
+        color: var(--spk-font-color);
       }
 
       .catatan-content {
-        min-height: 80px;
+        min-height: 44px;
         padding: 10px;
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
         align-content: flex-start;
+      }
+
+      .catatan-manual-wrap {
+        padding: 6px 10px 8px;
+        border-top: 1px dashed #d1d5db;
+      }
+
+      #catatan-manual {
+        width: 100%;
+        min-height: 36px;
+        text-align: left;
+        font-size: 14px;
+        font-weight: bold;
+        line-height: 1.35;
+        color: var(--spk-font-color);
+        overflow: hidden;
+      }
+
+      #catatan-manual::placeholder {
+        font-size: 12px;
+        font-weight: normal;
+        color: #9ca3af;
+      }
+
+      .catatan-manual-print {
+        display: none;
+        width: 100%;
+        text-align: left;
+        font-size: 14px;
+        font-weight: bold;
+        line-height: 1.35;
+        color: var(--spk-font-color);
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .spk-manual-catatan {
+        width: 100%;
+        text-align: left;
+        font-size: 13px;
+        font-weight: bold;
+        line-height: 1.35;
+        color: var(--spk-font-color);
+        white-space: pre-wrap;
+        word-break: break-word;
+        padding-top: 6px;
+        margin-top: 6px;
+        border-top: 1px dashed #d1d5db;
       }
 
       .note-badge-item {
@@ -335,14 +485,15 @@
       .signature-grid {
         display: grid;
         grid-template-columns: repeat(6, 1fr);
-        border: 2px solid black;
+        border: 2px solid var(--spk-border-color);
         text-align: center;
         font-size: 10px;
         font-weight: bold;
+        color: var(--spk-font-color);
       }
 
       .sig-col {
-        border-right: 2px solid black;
+        border-right: 2px solid var(--spk-border-color);
       }
 
       .sig-col:last-child {
@@ -350,7 +501,7 @@
       }
 
       .sig-header {
-        border-bottom: 2px solid black;
+        border-bottom: 2px solid var(--spk-border-color);
         padding: 3px;
       }
 
@@ -363,13 +514,31 @@
 
       /* Styling khusus Nama Pemesan */
       #nama-pemesan {
+        width: 100%;
+        min-height: 44px;
         font-weight: 900 !important;
         text-transform: uppercase !important;
-        font-size: 26px !important;
-        color: #000 !important;        
-        padding: 0px;
+        font-size: 20px !important;
+        line-height: 1.2 !important;
+        color: var(--spk-font-color) !important;
+        padding: 4px;
         text-align: center;
-        transform: scale(1.1, 2);
+        overflow: hidden;
+      }
+
+      .pemesan-print-mirror {
+        display: none;
+        width: 100%;
+        min-height: 44px;
+        font-weight: 900;
+        text-transform: uppercase;
+        font-size: 18px;
+        line-height: 1.2;
+        color: var(--spk-font-color);
+        padding: 4px;
+        text-align: center;
+        white-space: pre-wrap;
+        word-break: break-word;
       }
 
       /* Navbar */
@@ -690,16 +859,35 @@
           display: none !important;
         }
         #nama-pemesan {
-          width: 100% !important;
+          display: none !important;
         }
-        .badge-num, th {
+        #nama-pemesan-print {
+          display: flex !important;
+          align-items: center;
+          justify-content: center;
+          color: var(--spk-font-color) !important;
+        }
+        #catatan-manual {
+          display: none !important;
+        }
+        #catatan-manual-print {
+          display: block !important;
+          color: var(--spk-font-color) !important;
+        }
+        .catatan-manual-wrap.is-empty {
+          display: none !important;
+        }
+        .sidebar-placeholder {
+          color: transparent !important;
+        }
+        .container, .box, table, th, td, .badge-num {
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
         }
         input, textarea {
           border: none !important;
-          background: transparent !important;        
-        
+          background: transparent !important;
+          color: var(--spk-font-color) !important;
         }
         /* Menghilangkan placeholder saat print */
         input::placeholder, textarea::placeholder {
@@ -728,6 +916,25 @@
         <button class="btn add-btn" onclick="addRow()">Tambah Baris</button>
         <button class="btn remove-btn" onclick="removeRow()">Hapus Baris</button>
         <button class="btn clear-all-btn" onclick="clearAllInputs()">Hapus Isian Kolom</button>
+        <div class="color-controls no-print">
+          <div class="color-controls-title">Warna Tabel &amp; Font</div>
+          <div class="color-picker-row">
+            <label title="Warna Garis / Border Tabel">
+              <span>Garis</span>
+              <input type="color" id="color-border" value="#000000" onchange="updateSpkColors()">
+            </label>
+            <label title="Warna Teks / Font">
+              <span>Font</span>
+              <input type="color" id="color-font" value="#000000" onchange="updateSpkColors()">
+            </label>
+          </div>
+          <div class="color-presets">
+            <button type="button" class="color-preset-btn" style="background:#000000;" title="Hitam (Default)" onclick="setSpkColorPreset('#000000')"></button>
+            <button type="button" class="color-preset-btn" style="background:#0047ab;" title="Biru" onclick="setSpkColorPreset('#0047ab')"></button>
+            <button type="button" class="color-preset-btn" style="background:#008b8b;" title="Cyan / Toska" onclick="setSpkColorPreset('#008b8b')"></button>
+            <button type="button" class="color-preset-btn" style="background:#b91c1c;" title="Merah" onclick="setSpkColorPreset('#b91c1c')"></button>
+          </div>
+        </div>
       </div>
       
       <div class="service-options no-print">
@@ -753,7 +960,8 @@
             <div class="box">
               <div class="box-title">Nama Pemesan</div>
               <div id="drop-zone" class="box-content">
-                <textarea style="width: 389px; height: 41px;" id="nama-pemesan" placeholder="Isi nama pemesan atau drag folder ke sini..."></textarea>
+                <textarea id="nama-pemesan" rows="1" placeholder="Isi nama pemesan atau drag folder ke sini..." oninput="syncPemesanPrint()"></textarea>
+                <div id="nama-pemesan-print" class="pemesan-print-mirror"></div>
               </div>
               <div class="box-footer">
                 <span>Kontak :</span>
@@ -762,8 +970,8 @@
             </div>
 
             <div class="box">
-              <div class="box-title">Tanggal Masuk</div>
-              <div class="box-content">
+              <div class="box-title">Tgl Msk</div>
+              <div class="box-content" style="height: calc(100% - 22px);">
                 <div class="date-display">
                   <div id="current-date" class="date-text">Memuat...</div>
                   <div id="current-time" class="time-text">Pukul : --:--</div>
@@ -773,8 +981,8 @@
 
             <div class="box">
               <div class="box-title">No. Nota</div>
-              <div class="box-content" style="display:flex; align-items:center;">
-                <input type="text" class="center bold" style="font-size: 24px;">
+              <div class="box-content" style="display:flex; align-items:center; height: calc(100% - 22px);">
+                <input type="text" class="center bold" style="font-size: 20px;">
               </div>
             </div>
           </div>
@@ -810,6 +1018,10 @@
             <div id="catatan-list" class="catatan-content">
               <!-- Notes will appear here as badges -->
             </div>
+            <div id="catatan-manual-wrap" class="catatan-manual-wrap is-empty">
+              <textarea id="catatan-manual" rows="2" placeholder="Tulis catatan tambahan di sini..." oninput="syncCatatanManualPrint()"></textarea>
+              <div id="catatan-manual-print" class="catatan-manual-print"></div>
+            </div>
           </div>
 
           <!-- Signatures -->
@@ -841,9 +1053,13 @@
           </div>
         </div>
 
-        <!-- Sidebar -->
+        <!-- Sidebar (1 Kotak Gambar) -->
         <div id="right-sidebar" class="right-sidebar">
-          <!-- Kotak sidebar akan ditambahkan di sini -->
+          <div id="sidebar-image-box" class="sidebar-box" title="Klik, drag gambar, atau tekan Ctrl+V untuk menempel gambar">
+            <div class="sidebar-placeholder">Klik / Drag / Paste<br>Gambar di sini</div>
+          </div>
+          <input type="file" id="sidebar-image-input" accept="image/*" style="display: none;">
+          <button type="button" id="clear-image-btn" class="btn clear-btn no-print" style="display: none; padding: 6px 10px; font-size: 11px;" onclick="clearSidebarImage()">Hapus Gambar</button>
         </div>
       </div>
     </div>
@@ -900,11 +1116,13 @@
               <th>FNS</th>
               <th>LS</th>
               <th>Keterangan</th>
+              <th>Catatan</th>
+              <th>Foto</th>
             </tr>
           </thead>
           <tbody id="data-table-body">
             <tr>
-              <td colspan="9" class="center">Klik Refresh untuk memuat data...</td>
+              <td colspan="11" class="center">Klik Refresh untuk memuat data...</td>
             </tr>
           </tbody>
         </table>
@@ -921,6 +1139,8 @@
       let ketData = [];   // Data mapping keterangan dari sheet
       let noteFontSize = 14; 
       const longNotes = {}; // To store full text for truncated items
+      let currentSidebarImageDataUrl = '';
+      let currentSidebarImageUrl = '';
 
       function togglePrintImages() {
         const isChecked = document.getElementById('toggle-print-images').checked;
@@ -948,9 +1168,51 @@
         }, 3000);
       }
 
+      function updateSpkColors() {
+        const borderColor = document.getElementById('color-border')?.value || '#000000';
+        const fontColor = document.getElementById('color-font')?.value || '#000000';
+        document.documentElement.style.setProperty('--spk-border-color', borderColor);
+        document.documentElement.style.setProperty('--spk-font-color', fontColor);
+      }
+
+      function setSpkColorPreset(color) {
+        const borderInput = document.getElementById('color-border');
+        const fontInput = document.getElementById('color-font');
+        if (borderInput) borderInput.value = color;
+        if (fontInput) fontInput.value = color;
+        updateSpkColors();
+      }
+
+      function syncPemesanPrint() {
+        const textarea = document.getElementById('nama-pemesan');
+        const mirror = document.getElementById('nama-pemesan-print');
+        if (!textarea || !mirror) return;
+        mirror.textContent = textarea.value;
+        textarea.style.height = 'auto';
+        textarea.style.height = Math.max(44, textarea.scrollHeight) + 'px';
+      }
+
+      function syncCatatanManualPrint() {
+        const textarea = document.getElementById('catatan-manual');
+        const mirror = document.getElementById('catatan-manual-print');
+        const wrap = document.getElementById('catatan-manual-wrap');
+        if (!textarea || !mirror) return;
+        mirror.textContent = textarea.value;
+        if (wrap) {
+          wrap.classList.toggle('is-empty', textarea.value.trim() === '');
+        }
+        textarea.style.height = 'auto';
+        textarea.style.height = Math.max(36, textarea.scrollHeight) + 'px';
+      }
+
+      window.addEventListener('beforeprint', () => {
+        syncPemesanPrint();
+        syncCatatanManualPrint();
+      });
+
       function updateDateTime() {
         const now = new Date();
-        const options = { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' };
+        const options = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
         const dateStr = now.toLocaleDateString('id-ID', options);
         const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
         
@@ -960,6 +1222,7 @@
 
       function clearPemesan() {
         document.getElementById('nama-pemesan').value = '';
+        syncPemesanPrint();
       }
 
       function stripExtension(filename) {
@@ -1274,101 +1537,224 @@
         if (fns) fns.checked = false;
         if (ls) ls.checked = false;
 
-        // Reset Sidebar Box (Hapus Gambar)
-        const box = document.getElementById(`sidebar-box-${id}`);
+        delete longNotes[id];
+        renderNotes();
+      }
+
+      function clearSidebarImage() {
+        const box = document.getElementById('sidebar-image-box');
+        const clearBtn = document.getElementById('clear-image-btn');
+        const fileInput = document.getElementById('sidebar-image-input');
+        currentSidebarImageDataUrl = '';
+        currentSidebarImageUrl = '';
         if (box) {
-          box.innerHTML = `Drag File Barang ${id} di sini`;
+          box.innerHTML = '<div class="sidebar-placeholder">Klik / Drag / Paste<br>Gambar di sini</div>';
           box.style.backgroundColor = '';
           box.style.borderColor = '';
           box.style.color = '';
         }
+        if (clearBtn) clearBtn.style.display = 'none';
+        if (fileInput) fileInput.value = '';
+      }
 
-        delete longNotes[id];
-        renderNotes();
+      function loadSidebarImageFromUrl(url) {
+        const safeUrl = getSafeHttpUrl(url);
+        if (!safeUrl) return;
+        const box = document.getElementById('sidebar-image-box');
+        const clearBtn = document.getElementById('clear-image-btn');
+        currentSidebarImageDataUrl = '';
+        currentSidebarImageUrl = safeUrl;
+        if (box) {
+          box.innerHTML = `<img src="${escapeHtml(safeUrl)}" alt="Foto SPK" referrerpolicy="no-referrer">`;
+          box.style.backgroundColor = 'white';
+          box.style.borderColor = '';
+          box.style.color = '';
+        }
+        if (clearBtn) clearBtn.style.display = 'block';
+      }
+
+      function estimateDataUrlBytes(dataUrl) {
+        const base64 = (dataUrl.split(',')[1] || '');
+        const padding = (base64.match(/=+$/) || [''])[0].length;
+        return Math.floor((base64.length * 3) / 4) - padding;
+      }
+
+      function compressAndOrientImage(img, maxDimension = 1200, maxBytes = 380 * 1024) {
+        const isLandscape = img.naturalWidth > img.naturalHeight;
+        const origW = isLandscape ? img.naturalHeight : img.naturalWidth;
+        const origH = isLandscape ? img.naturalWidth : img.naturalHeight;
+
+        let scale = 1;
+        const longestSide = Math.max(origW, origH);
+        if (longestSide > maxDimension) {
+          scale = maxDimension / longestSide;
+        }
+
+        const renderAtScale = (currentScale, quality) => {
+          const targetW = Math.max(1, Math.round(origW * currentScale));
+          const targetH = Math.max(1, Math.round(origH * currentScale));
+          const canvas = document.createElement('canvas');
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return '';
+
+          // Isi background putih agar gambar PNG transparan tetap bersih saat diubah ke JPEG
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, targetW, targetH);
+
+          ctx.save();
+          if (isLandscape) {
+            ctx.translate(targetW / 2, targetH / 2);
+            ctx.rotate(Math.PI / 2);
+            ctx.drawImage(img, -targetH / 2, -targetW / 2, targetH, targetW);
+          } else {
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+          }
+          ctx.restore();
+
+          return canvas.toDataURL('image/jpeg', quality);
+        };
+
+        const qualities = [0.85, 0.75, 0.65, 0.55, 0.45];
+        let currentScale = scale;
+        let resultUrl = '';
+
+        for (let pass = 0; pass < 3; pass++) {
+          for (const q of qualities) {
+            resultUrl = renderAtScale(currentScale, q);
+            if (!resultUrl || estimateDataUrlBytes(resultUrl) <= maxBytes) {
+              return resultUrl;
+            }
+          }
+          currentScale *= 0.8;
+        }
+
+        return resultUrl;
+      }
+
+      function loadSidebarImage(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('File harus berupa gambar!', 'danger');
+          return;
+        }
+        const box = document.getElementById('sidebar-image-box');
+        const clearBtn = document.getElementById('clear-image-btn');
+        if (!box) return;
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const compressedSrc = compressAndOrientImage(img, 1200, 380 * 1024);
+            const finalSrc = compressedSrc || event.target.result;
+            const sizeKb = Math.round(estimateDataUrlBytes(finalSrc) / 1024);
+
+            currentSidebarImageDataUrl = finalSrc;
+            currentSidebarImageUrl = '';
+            box.innerHTML = `<img src="${finalSrc}" alt="${escapeHtml(file.name)}" referrerpolicy="no-referrer">`;
+            box.style.backgroundColor = 'white';
+            box.style.borderColor = '';
+            box.style.color = '';
+            if (clearBtn) clearBtn.style.display = 'block';
+            showToast(`Gambar siap (${sizeKb} KB)`, 'success');
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function initSidebarImageBox() {
+        const box = document.getElementById('sidebar-image-box');
+        const fileInput = document.getElementById('sidebar-image-input');
+        if (!box || !fileInput) return;
+
+        box.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files.length > 0) {
+            loadSidebarImage(e.target.files[0]);
+          }
+        });
+
+        box.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          box.classList.add('drag-over');
+        });
+        box.addEventListener('dragleave', () => {
+          box.classList.remove('drag-over');
+        });
+        box.addEventListener('drop', (e) => {
+          e.preventDefault();
+          box.classList.remove('drag-over');
+          const files = e.dataTransfer.files;
+          if (files && files.length > 0) {
+            loadSidebarImage(files[0]);
+          }
+        });
       }
 
       function clearAllInputs() {
         for (let i = 1; i <= rowCount; i++) {
           clearRow(i);
         }
+        const catatanInput = document.getElementById('catatan-manual');
+        if (catatanInput) {
+          catatanInput.value = '';
+          syncCatatanManualPrint();
+        }
+        clearSidebarImage();
       }
 
       function addRow() {
         rowCount++;
+        const currentRowId = rowCount;
         const tbody = document.getElementById('table-body');
-        const sidebar = document.getElementById('right-sidebar');
 
         // Tambah Baris Tabel
         const tr = document.createElement('tr');
-        tr.id = `row-${rowCount}`;
+        tr.id = `row-${currentRowId}`;
         tr.innerHTML = `
-          <td class="center bold" style="cursor:pointer; background:#f9fafb;" title="Klik untuk hapus baris ini" onclick="clearRow(${rowCount})">${rowCount}</td>
-          <td><input type="text" id="input-item-${rowCount}" oninput="handleManualInput(${rowCount}, 'item')" onfocus="onFocusInput(${rowCount}, 'item')" onblur="onBlurInput(${rowCount}, 'item')"></td>
-          <td><input type="text" id="input-ukuran-${rowCount}"></td>
-          <td><input type="text" id="input-bahan-${rowCount}"></td>
-          <td><input type="text" class="center" id="input-qty-${rowCount}"></td>
-          <td class="check-cell"><input type="checkbox" id="input-fns-${rowCount}" class="check-box-input"></td>
-          <td class="check-cell"><input type="checkbox" id="input-ls-${rowCount}" class="check-box-input"></td>
-          <td><input type="text" id="input-keterangan-${rowCount}" oninput="handleManualInput(${rowCount}, 'keterangan')" onfocus="onFocusInput(${rowCount}, 'keterangan')" onblur="onBlurInput(${rowCount}, 'keterangan')"></td>
+          <td class="center bold" style="cursor:pointer; background:#f9fafb;" title="Klik untuk hapus baris ini" onclick="clearRow(${currentRowId})">${currentRowId}</td>
+          <td><input type="text" id="input-item-${currentRowId}" oninput="handleManualInput(${currentRowId}, 'item')" onfocus="onFocusInput(${currentRowId}, 'item')" onblur="onBlurInput(${currentRowId}, 'item')"></td>
+          <td><input type="text" id="input-ukuran-${currentRowId}"></td>
+          <td><input type="text" id="input-bahan-${currentRowId}"></td>
+          <td><input type="text" class="center" id="input-qty-${currentRowId}"></td>
+          <td class="check-cell"><input type="checkbox" id="input-fns-${currentRowId}" class="check-box-input"></td>
+          <td class="check-cell"><input type="checkbox" id="input-ls-${currentRowId}" class="check-box-input"></td>
+          <td class="ket-drop-cell" id="ket-cell-${currentRowId}"><input type="text" id="input-keterangan-${currentRowId}" placeholder="Drag File Barang ${currentRowId} di sini" oninput="handleManualInput(${currentRowId}, 'keterangan')" onfocus="onFocusInput(${currentRowId}, 'keterangan')" onblur="onBlurInput(${currentRowId}, 'keterangan')"></td>
         `;
         tbody.appendChild(tr);
 
-        // Tambah Kotak Sidebar
-        const box = document.createElement('div');
-        box.className = 'sidebar-box';
-        box.id = `sidebar-box-${rowCount}`;
-        box.textContent = `Drag File Barang ${rowCount} di sini`;
-        
-        // Drag and Drop untuk Sidebar Box
-        box.addEventListener('dragover', (e) => {
-          e.preventDefault();
-          box.classList.add('drag-over');
-        });
+        // Drag and Drop untuk kolom Keterangan pada baris ini
+        const ketCell = document.getElementById(`ket-cell-${currentRowId}`);
+        if (ketCell) {
+          ketCell.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            ketCell.classList.add('drag-over');
+          });
 
-        box.addEventListener('dragleave', () => {
-          box.classList.remove('drag-over');
-        });
+          ketCell.addEventListener('dragleave', () => {
+            ketCell.classList.remove('drag-over');
+          });
 
-        box.addEventListener('drop', (e) => {
-          e.preventDefault();
-          box.classList.remove('drag-over');
-          
-          const files = e.dataTransfer.files;
-          if (files && files.length > 0) {
-            const file = files[0];
-            const rowId = box.id.split('-').pop();
-            const cleanName = stripExtension(file.name);
-            parseFilename(cleanName, rowId);
+          ketCell.addEventListener('drop', (e) => {
+            e.preventDefault();
+            ketCell.classList.remove('drag-over');
 
-            // Tampilkan Gambar jika file adalah gambar
-            if (file.type.startsWith('image/')) {
-              const reader = new FileReader();
-              reader.onload = (event) => {
-                box.innerHTML = `<img src="${event.target.result}" alt="${file.name}" style="max-width:100%; max-height:100%; object-fit:contain;" referrerPolicy="no-referrer">`;
-                box.style.backgroundColor = 'white';
-                box.style.borderColor = '#10b981';
-                box.style.color = '';
-              };
-              reader.readAsDataURL(file);
-            } else {
-              box.style.backgroundColor = '#ecfdf5';
-              box.style.borderColor = '#10b981';
-              box.style.color = '#065f46';
-              box.textContent = `File Terpasang: ${file.name}`;
+            const files = e.dataTransfer.files;
+            if (files && files.length > 0) {
+              const file = files[0];
+              const cleanName = stripExtension(file.name);
+              parseFilename(cleanName, currentRowId);
             }
-          }
-        });
-
-        sidebar.appendChild(box);
+          });
+        }
       }
 
       function removeRow() {
         if (rowCount > 0) {
           const tbody = document.getElementById('table-body');
-          const sidebar = document.getElementById('right-sidebar');
-          
           tbody.removeChild(tbody.lastElementChild);
-          sidebar.removeChild(sidebar.lastElementChild);
           
           // Clean up notes for removed row
           delete longNotes[rowCount];
@@ -1398,6 +1784,7 @@
         const files = e.dataTransfer.files;
         if (files && files.length > 0) {
           namaInput.value = stripExtension(files[0].name);
+          syncPemesanPrint();
         }
       });
 
@@ -1437,6 +1824,9 @@
       // Inisialisasi Aplikasi
       async function initApp() {
         for(let i=0; i<4; i++) addRow();
+        initSidebarImageBox();
+        syncPemesanPrint();
+        syncCatatanManualPrint();
         togglePrintImages(); // Set initial print class state
         initRecentMonthFilters();
         await Promise.all([
@@ -1467,9 +1857,10 @@
 
       initApp();
 
-      // Fungsi Paste Global
+      // Fungsi Paste Global (1 kotak gambar, otomatis rotasi vertikal jika landscape)
       window.addEventListener('paste', (e) => {
-        const items = e.clipboardData.items;
+        const items = e.clipboardData?.items;
+        if (!items) return;
         let targetFile = null;
 
         for (let i = 0; i < items.length; i++) {
@@ -1480,31 +1871,11 @@
         }
 
         if (targetFile) {
-          // Default value is "1"
-          const targetRow = prompt(`File "${targetFile.name}" terdeteksi.\nMasukkan nomor baris tujuan (1 - ${rowCount}):`, "1");
-          
-          if (targetRow !== null) {
-            const rowNum = parseInt(targetRow);
-            if (!isNaN(rowNum) && rowNum >= 1 && rowNum <= rowCount) {
-              // Update visual sidebar box with image preview
-              const box = document.getElementById(`sidebar-box-${rowNum}`);
-              if (box && targetFile.type.startsWith('image/')) {
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                  box.innerHTML = `<img src="${event.target.result}" alt="${targetFile.name}" style="max-width:100%; max-height:100%; object-fit:contain;" referrerPolicy="no-referrer">`;
-                  box.style.backgroundColor = 'white';
-                  box.style.borderColor = '#10b981';
-                };
-                reader.readAsDataURL(targetFile);
-              } else if (box) {
-                box.style.backgroundColor = '#ecfdf5';
-                box.style.borderColor = '#10b981';
-                box.style.color = '#065f46';
-                box.textContent = `File Terpasang: ${targetFile.name}`;
-              }
-            } else {
-              alert('Nomor baris tidak valid atau di luar jangkauan.');
-            }
+          if (targetFile.type.startsWith('image/')) {
+            loadSidebarImage(targetFile);
+            showToast('Gambar berhasil ditempel!', 'success');
+          } else {
+            showToast('File yang di-paste harus berupa gambar.', 'danger');
           }
         }
       });
@@ -1528,6 +1899,19 @@
         }
       }
 
+      async function uploadImageToImgbb(imageBase64, name) {
+        const response = await fetch('/api/upload-image', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ imageBase64, name })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.url) {
+          throw new Error(data.error || 'Gagal mengupload gambar ke ImgBB.');
+        }
+        return data.url;
+      }
+
       async function saveToSpreadsheet() {
         const namaPemesan = document.getElementById('nama-pemesan').value.trim();
         if (!namaPemesan) {
@@ -1535,9 +1919,7 @@
           return;
         }
 
-        const rows = [];
-        const now = new Date().toLocaleString('id-ID');
-
+        const itemCandidates = [];
         for (let i = 1; i <= rowCount; i++) {
           const itemInputVal = document.getElementById(`input-item-${i}`).value.trim();
           const fullItem = (longNotes[i] && longNotes[i].item) ? longNotes[i].item.trim() : itemInputVal;
@@ -1545,7 +1927,7 @@
           const fullKet = (longNotes[i] && longNotes[i].ket) ? longNotes[i].ket : ketInputVal;
 
           if (fullItem) {
-            const rowData = {
+            itemCandidates.push({
               nama_pemesan: namaPemesan,
               nama_barang: fullItem,
               ukuran: document.getElementById(`input-ukuran-${i}`).value,
@@ -1553,24 +1935,39 @@
               qty: document.getElementById(`input-qty-${i}`).value,
               fns: document.querySelectorAll(`#row-${i} .check-box-input`)[0].checked,
               ls: document.querySelectorAll(`#row-${i} .check-box-input`)[1].checked,
-              keterangan: fullKet,
-              waktu: now
-            };
-            rows.push(rowData);
+              keterangan: fullKet
+            });
           }
         }
 
-        if (rows.length === 0) {
+        if (itemCandidates.length === 0) {
           alert('Tidak ada data barang untuk disimpan!');
           return;
         }
 
         const btn = document.querySelector('.save-btn');
         const originalText = btn.textContent;
-        btn.textContent = 'Menyimpan...';
         btn.disabled = true;
 
         try {
+          const now = new Date().toLocaleString('id-ID');
+          let fotoUrl = currentSidebarImageUrl || '';
+          if (currentSidebarImageDataUrl && !fotoUrl) {
+            btn.textContent = 'Mengupload gambar...';
+            const uploadFileName = `${namaPemesan}_${now}`;
+            fotoUrl = await uploadImageToImgbb(currentSidebarImageDataUrl, uploadFileName);
+            currentSidebarImageUrl = fotoUrl;
+          }
+
+          btn.textContent = 'Menyimpan...';
+          const catatanManual = document.getElementById('catatan-manual')?.value.trim() || '';
+          const rows = itemCandidates.map((item, idx) => ({
+            ...item,
+            catatan: catatanManual,
+            foto: idx === 0 ? fotoUrl : '',
+            waktu: now
+          }));
+
           // Menggunakan fetch dengan mode no-cors karena Apps Script seringkali bermasalah dengan CORS
           // Namun data tetap terkirim jika script diset 'Anyone'
           await fetch(SCRIPT_URL, {
@@ -1585,7 +1982,7 @@
           // Opsional: clearAllInputs();
         } catch (error) {
           console.error('Error:', error);
-          showToast('Gagal menyimpan data!', 'danger');
+          showToast(error.message || 'Gagal menyimpan data!', 'danger');
         } finally {
           btn.textContent = originalText;
           btn.disabled = false;
@@ -1599,6 +1996,19 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      function getSafeHttpUrl(rawUrl) {
+        if (!rawUrl) return '';
+        try {
+          const parsed = new URL(String(rawUrl).trim());
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.href;
+          }
+        } catch (_e) {
+          // Invalid URL
+        }
+        return '';
       }
 
       function setTableViewMode(mode) {
@@ -1657,6 +2067,7 @@
         clearAllInputs();
 
         document.getElementById('nama-pemesan').value = group.nama_pemesan || '';
+        syncPemesanPrint();
 
         while (rowCount < group.items.length) {
           addRow();
@@ -1696,6 +2107,16 @@
           }
         });
 
+        const catatanInput = document.getElementById('catatan-manual');
+        if (catatanInput) {
+          catatanInput.value = group.catatan || '';
+          syncCatatanManualPrint();
+        }
+
+        if (group.foto) {
+          loadSidebarImageFromUrl(group.foto);
+        }
+
         renderNotes();
         showToast('Data SPK dimuat ke form SPK Baru!', 'success');
       }
@@ -1703,7 +2124,7 @@
       async function fetchDataFromSpreadsheet() {
         const tbody = document.getElementById('data-table-body');
         const cardsContainer = document.getElementById('spk-cards-container');
-        tbody.innerHTML = '<tr><td colspan="9" class="center">Memuat data...</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="11" class="center">Memuat data...</td></tr>';
         if (cardsContainer) {
           cardsContainer.innerHTML = '<div class="spk-empty-state">Memuat data...</div>';
         }
@@ -1716,7 +2137,7 @@
           renderFilteredData(); // Tampilkan dengan filter aktif
         } catch (error) {
           console.error('Error fetching:', error);
-          tbody.innerHTML = '<tr><td colspan="9" class="center" style="color:red;">Gagal memuat data. Pastikan Apps Script mendukung GET request (doGet).</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="11" class="center" style="color:red;">Gagal memuat data. Pastikan Apps Script mendukung GET request (doGet).</td></tr>';
           if (cardsContainer) {
             cardsContainer.innerHTML = '<div class="spk-empty-state" style="color:red;">Gagal memuat data. Pastikan Apps Script mendukung GET request (doGet).</div>';
           }
@@ -1731,7 +2152,7 @@
         const searchQuery = document.getElementById('search-pemesan').value.toLowerCase().trim();
         
         if (!allSpreadsheetData || allSpreadsheetData.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="9" class="center">Data kosong.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="11" class="center">Data kosong.</td></tr>';
           if (cardsContainer) cardsContainer.innerHTML = '<div class="spk-empty-state">Data kosong.</div>';
           return;
         }
@@ -1796,12 +2217,22 @@
           const waktuKey = String(row.waktu || '').trim();
           const pemesanKey = String(row.nama_pemesan || '').trim();
           const key = `${waktuKey}||${pemesanKey}`;
+          const rowFoto = getSafeHttpUrl(row.foto);
           if (!groupMap.has(key)) {
             groupMap.set(key, {
               waktu: row.waktu || '-',
               nama_pemesan: row.nama_pemesan || '-',
+              catatan: row.catatan ? String(row.catatan).trim() : '',
+              foto: rowFoto,
               items: []
             });
+          } else {
+            if (!groupMap.get(key).catatan && row.catatan) {
+              groupMap.get(key).catatan = String(row.catatan).trim();
+            }
+            if (!groupMap.get(key).foto && rowFoto) {
+              groupMap.get(key).foto = rowFoto;
+            }
           }
           groupMap.get(key).items.push(row);
         });
@@ -1872,85 +2303,103 @@
               const itemSectionHtml = itemNotesHtml.length > 0
                 ? `<div style="display:flex; flex-wrap:wrap; gap:10px; width:100%;">${itemNotesHtml.join('')}</div>`
                 : '';
+              const manualCatatanHtml = group.catatan
+                ? `<div class="spk-manual-catatan">${escapeHtml(group.catatan)}</div>`
+                : '';
+
+              const fotoSidebarHtml = group.foto
+                ? `
+                  <div class="right-sidebar">
+                    <a href="${escapeHtml(group.foto)}" target="_blank" rel="noopener noreferrer" class="sidebar-box" title="Klik untuk buka foto ukuran penuh" style="background-color: white; min-height: 200px;">
+                      <img src="${escapeHtml(group.foto)}" alt="Foto SPK" referrerpolicy="no-referrer">
+                    </a>
+                  </div>
+                `
+                : '';
 
               card.innerHTML = `
                 <div class="spk-card-toolbar no-print">
                   <span><strong>SPK #${groupedSpkData.length - groupIndex}</strong> • ${group.items.length} item</span>
                   <button type="button" class="btn load-spk-btn" onclick="loadSpkGroupToForm(${groupIndex})">Muat ke Form SPK</button>
                 </div>
-                <div class="header-grid">
-                  <div class="box">
-                    <div class="box-title">Nama Pemesan</div>
-                    <div class="box-content spk-card-pemesan">${escapeHtml(group.nama_pemesan)}</div>
-                    <div class="box-footer">
-                      <span>Kontak :</span>
-                      <span style="flex:1"></span>
+                <div class="main-layout">
+                  <div class="left-content" style="min-width: 0;">
+                    <div class="header-grid">
+                      <div class="box">
+                        <div class="box-title">Nama Pemesan</div>
+                        <div class="box-content spk-card-pemesan">${escapeHtml(group.nama_pemesan)}</div>
+                        <div class="box-footer">
+                          <span>Kontak :</span>
+                          <span style="flex:1"></span>
+                        </div>
+                      </div>
+                      <div class="box">
+                        <div class="box-title">Tgl Msk</div>
+                        <div class="box-content" style="height: calc(100% - 22px);">
+                          <div class="date-display">
+                            <div class="date-text">${escapeHtml(dateText)}</div>
+                            <div class="time-text">${escapeHtml(timeText)}</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="box">
+                        <div class="box-title">No. Nota</div>
+                        <div class="box-content" style="display:flex; align-items:center; justify-content:center; height: calc(100% - 22px);">
+                          <span class="center bold" style="font-size: 20px; color: #9ca3af;">-</span>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                  <div class="box">
-                    <div class="box-title">Tanggal Masuk</div>
-                    <div class="box-content" style="height: calc(100% - 24px);">
-                      <div class="date-display">
-                        <div class="date-text">${escapeHtml(dateText)}</div>
-                        <div class="time-text">${escapeHtml(timeText)}</div>
+                    <table class="spk-card-table">
+                      <thead>
+                        <tr>
+                          <th style="width: 40px;">No</th>
+                          <th>NAMA BARANG</th>
+                          <th style="width: 100px;">UKURAN</th>
+                          <th style="width: 120px;">BAHAN</th>
+                          <th style="width: 50px;">qty</th>
+                          <th style="width: 40px;">FNS</th>
+                          <th style="width: 40px;">LS</th>
+                          <th>KETERANGAN</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${rowsHtml}
+                      </tbody>
+                    </table>
+                    <div class="catatan-box">
+                      <div class="catatan-label">Catatan Tambahan</div>
+                      <div class="catatan-content" style="min-height: 56px;">
+                        ${ketSectionHtml}${separatorHtml}${itemSectionHtml}${manualCatatanHtml}
+                      </div>
+                    </div>
+                    <div class="signature-grid spk-card-sig">
+                      <div class="sig-col">
+                        <div class="sig-header">Desain</div>
+                        <div class="sig-space"></div>
+                      </div>
+                      <div class="sig-col">
+                        <div class="sig-header">Designer</div>
+                        <div class="sig-space"><span class="designer-name">Shuny</span></div>
+                      </div>
+                      <div class="sig-col">
+                        <div class="sig-header">Admin</div>
+                        <div class="sig-space"></div>
+                      </div>
+                      <div class="sig-col">
+                        <div class="sig-header">Operator</div>
+                        <div class="sig-space"></div>
+                      </div>
+                      <div class="sig-col">
+                        <div class="sig-header">Finishing</div>
+                        <div class="sig-space"></div>
+                      </div>
+                      <div class="sig-col">
+                        <div class="sig-header">Kostumer</div>
+                        <div class="sig-space"></div>
                       </div>
                     </div>
                   </div>
-                  <div class="box">
-                    <div class="box-title">No. Nota</div>
-                    <div class="box-content" style="display:flex; align-items:center; justify-content:center; height: calc(100% - 24px);">
-                      <span class="center bold" style="font-size: 20px; color: #9ca3af;">-</span>
-                    </div>
-                  </div>
-                </div>
-                <table class="spk-card-table">
-                  <thead>
-                    <tr>
-                      <th style="width: 40px;">No</th>
-                      <th>NAMA BARANG</th>
-                      <th style="width: 100px;">UKURAN</th>
-                      <th style="width: 120px;">BAHAN</th>
-                      <th style="width: 50px;">qty</th>
-                      <th style="width: 40px;">FNS</th>
-                      <th style="width: 40px;">LS</th>
-                      <th>KETERANGAN</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${rowsHtml}
-                  </tbody>
-                </table>
-                <div class="catatan-box">
-                  <div class="catatan-label">Catatan Tambahan</div>
-                  <div class="catatan-content" style="min-height: 56px;">
-                    ${ketSectionHtml}${separatorHtml}${itemSectionHtml}
-                  </div>
-                </div>
-                <div class="signature-grid spk-card-sig">
-                  <div class="sig-col">
-                    <div class="sig-header">Desain</div>
-                    <div class="sig-space"></div>
-                  </div>
-                  <div class="sig-col">
-                    <div class="sig-header">Designer</div>
-                    <div class="sig-space"><span class="designer-name">Shuny</span></div>
-                  </div>
-                  <div class="sig-col">
-                    <div class="sig-header">Admin</div>
-                    <div class="sig-space"></div>
-                  </div>
-                  <div class="sig-col">
-                    <div class="sig-header">Operator</div>
-                    <div class="sig-space"></div>
-                  </div>
-                  <div class="sig-col">
-                    <div class="sig-header">Finishing</div>
-                    <div class="sig-space"></div>
-                  </div>
-                  <div class="sig-col">
-                    <div class="sig-header">Kostumer</div>
-                    <div class="sig-space"></div>
-                  </div>
+                  ${fotoSidebarHtml}
                 </div>
               `;
               cardsContainer.appendChild(card);
@@ -1961,13 +2410,25 @@
         // Render Tampilan Tabel Datar
         tbody.innerHTML = '';
         if (filtered.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="9" class="center">Tidak ada data untuk filter ini.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="11" class="center">Tidak ada data untuk filter ini.</td></tr>';
           return;
         }
 
         // Urutkan berdasarkan waktu terbaru (asumsi data asli urut waktu lama ke baru)
         // Kita clone agar tidak merusak data asli saat reverse
+        const renderedTableFotoKeys = new Set();
         [...filtered].reverse().forEach(row => {
+          const waktuKey = String(row.waktu || '').trim();
+          const pemesanKey = String(row.nama_pemesan || '').trim();
+          const groupKey = `${waktuKey}||${pemesanKey}`;
+          const groupFoto = groupMap.get(groupKey)?.foto || getSafeHttpUrl(row.foto);
+
+          let fotoCellHtml = '-';
+          if (groupFoto && !renderedTableFotoKeys.has(groupKey)) {
+            renderedTableFotoKeys.add(groupKey);
+            fotoCellHtml = `<a href="${escapeHtml(groupFoto)}" target="_blank" rel="noopener noreferrer" title="Lihat Foto"><img src="${escapeHtml(groupFoto)}" alt="Foto" referrerpolicy="no-referrer" style="width:48px; height:48px; object-fit:cover; border-radius:4px; border:1px solid #d1d5db;"></a>`;
+          }
+
           const tr = document.createElement('tr');
           tr.innerHTML = `
             <td>${escapeHtml(row.waktu || '-')}</td>
@@ -1979,6 +2440,8 @@
             <td class="center">${row.fns ? '✓' : '-'}</td>
             <td class="center">${row.ls ? '✓' : '-'}</td>
             <td>${escapeHtml(row.keterangan || '-')}</td>
+            <td>${escapeHtml(row.catatan || '-')}</td>
+            <td class="center">${fotoCellHtml}</td>
           `;
           tbody.appendChild(tr);
         });
