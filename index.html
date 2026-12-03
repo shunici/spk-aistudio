@@ -551,6 +551,28 @@
         justify-content: center;
       }
 
+      .designer-name-input {
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        font-size: 13px;
+        font-weight: bold;
+        color: var(--spk-font-color);
+        padding: 4px;
+        border: none;
+        background: transparent;
+      }
+
+      .designer-name-input::placeholder {
+        font-size: 10px;
+        font-weight: normal;
+        color: #9ca3af;
+      }
+
+      .designer-name-input:focus {
+        background-color: #f8fafc;
+      }
+
       /* Styling khusus Nama Pemesan */
       #nama-pemesan {
         width: 100%;
@@ -1071,7 +1093,9 @@
             </div>
             <div class="sig-col">
               <div class="sig-header">Designer</div>
-              <div class="sig-space"><span class="designer-name">Shuny</span></div>
+              <div class="sig-space">
+                <input type="text" id="designer-name-input" class="designer-name-input" placeholder="Nama Designer..." oninput="saveDesignerName(this.value)" title="Klik untuk ubah nama Designer (tersimpan otomatis)">
+              </div>
             </div>
             <div class="sig-col">
               <div class="sig-header">Admin</div>
@@ -1180,6 +1204,31 @@
       const longNotes = {}; // To store full text for truncated items
       let currentSidebarImageDataUrl = '';
       let currentSidebarImageUrl = '';
+      const DESIGNER_NAME_STORAGE_KEY = 'spk_designer_name';
+
+      function getSavedDesignerName() {
+        try {
+          const saved = localStorage.getItem(DESIGNER_NAME_STORAGE_KEY);
+          return saved !== null ? saved : 'Shuny';
+        } catch (_e) {
+          return 'Shuny';
+        }
+      }
+
+      function saveDesignerName(value) {
+        try {
+          localStorage.setItem(DESIGNER_NAME_STORAGE_KEY, value);
+        } catch (_e) {
+          // Ignore storage error if browser blocks localStorage
+        }
+      }
+
+      function initDesignerName() {
+        const input = document.getElementById('designer-name-input');
+        if (input) {
+          input.value = getSavedDesignerName();
+        }
+      }
 
       function togglePrintImages() {
         const isChecked = document.getElementById('toggle-print-images').checked;
@@ -1864,6 +1913,7 @@
       async function initApp() {
         for(let i=0; i<4; i++) addRow();
         initSidebarImageBox();
+        initDesignerName();
         syncPemesanPrint();
         syncCatatanManualPrint();
         togglePrintImages(); // Set initial print class state
@@ -2421,7 +2471,7 @@
                       </div>
                       <div class="sig-col">
                         <div class="sig-header">Designer</div>
-                        <div class="sig-space"><span class="designer-name">Shuny</span></div>
+                        <div class="sig-space"><span class="designer-name">${escapeHtml(getSavedDesignerName())}</span></div>
                       </div>
                       <div class="sig-col">
                         <div class="sig-header">Admin</div>
